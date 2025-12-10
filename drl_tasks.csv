@@ -1,0 +1,2 @@
+task_id,data_len,priority,stages
+Task_Auto_Offload,107,5,"[{""stage"": 1, ""modules"": {""Buffer"": 2, ""Type_C"": 2, ""Type_B"": 3}}, {""stage"": 2, ""modules"": {""Buffer"": 2, ""Type_B"": 1, ""Type_C"": 1}}]"

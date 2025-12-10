@@ -1,0 +1,23 @@
+{
+  "task_id": "task_005_resource_pool",
+  "modules": [
+    { "module_id": "SrcA", "type": "Source", "inputs": [], "outputs": ["out"], "time": 1 },
+    { "module_id": "SrcB", "type": "Source", "inputs": [], "outputs": ["out"], "time": 1 },
+    { "module_id": "SrcC", "type": "Source", "inputs": [], "outputs": ["out"], "time": 1 },
+    
+    { "module_id": "Worker1", "type": "Worker", "inputs": ["in_w1"], "outputs": ["res_w1"], "time": 2 },
+    { "module_id": "Worker2", "type": "Worker", "inputs": ["in_w2"], "outputs": ["res_w2"], "time": 2 },
+    
+    { "module_id": "Sink", "type": "Sink", "inputs": ["in"], "outputs": [], "time": 1 }
+  ],
+  "connections": [
+    { "src": "SrcA", "src_port": "out", "dst": "Worker1", "dst_port": "in_w1" },
+    { "src": "SrcB", "src_port": "out", "dst": "Worker1", "dst_port": "in_w1" },
+    { "src": "SrcC", "src_port": "out", "dst": "Worker1", "dst_port": "in_w1" },
+    
+    { "src": "Worker1", "src_port": "res_w1", "dst": "Sink", "dst_port": "in" }
+  ],
+  "input_modules": ["SrcA", "SrcB", "SrcC"],
+  "output_modules": ["Sink"],
+  "data_size": 100
+}

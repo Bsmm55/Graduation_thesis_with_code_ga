@@ -1,0 +1,51 @@
+{
+  "task_id": "task_001",
+  "modules": [
+    {
+      "module_id": "A",
+      "inputs": ["in1"],
+      "outputs": ["out1", "out2"],
+      "time": 1,
+      "is_buffer": false
+    },
+    {
+      "module_id": "B",
+      "inputs": ["in2"],
+      "outputs": ["out3"],
+      "time": 1,
+      "is_buffer": false
+    },
+    {
+      "module_id": "C",
+      "inputs": ["in3"],
+      "outputs": ["out4"],
+      "time": 1,
+      "is_buffer": false
+    },
+    {
+      "module_id": "D",
+      "inputs": ["in4"],
+      "outputs": ["out5"],
+      "time": 1,
+      "is_buffer": false
+    },
+    {
+      "module_id": "E",
+      "inputs": ["in5", "in6"],
+      "outputs": ["out6"],
+      "time": 1,
+      "is_buffer": false
+    }
+  ],
+  "connections": [
+    { "src": "A", "src_port": "out1", "dst": "B", "dst_port": "in2" },
+    { "src": "A", "src_port": "out2", "dst": "C", "dst_port": "in3" },
+    { "src": "B", "src_port": "out3", "dst": "D", "dst_port": "in4" },
+    { "src": "C", "src_port": "out4", "dst": "D", "dst_port": "in4" },
+    { "src": "D", "src_port": "out5", "dst": "E", "dst_port": "in5" },
+    { "src": "D", "src_port": "out5", "dst": "E", "dst_port": "in6" }
+  ],
+  "input_modules": ["A"],
+  "output_modules": ["E"],
+  "data_size": 120
+}
